@@ -17,6 +17,8 @@ Including another URLconf
 from django.contrib import admin
 from django.urls import path, include
 from users.views import RegisterView, ProfileView
+from users.views import AdminUserListView
+from users.views import CurrentUserView
 from rest_framework_simplejwt.views import TokenObtainPairView, TokenRefreshView
 
 urlpatterns = [
@@ -24,5 +26,8 @@ urlpatterns = [
     path('api/auth/register/', RegisterView.as_view(), name='register'),
     path('api/auth/login/',  TokenObtainPairView.as_view(), name='token_obtain'),
     path('api/auth/refresh/', TokenRefreshView.as_view(), name='token_refresh'),
-    path('api/users/<str:username>/', ProfileView.as_view(), name='profile'),
+    path('api/users/me/', CurrentUserView.as_view(), name='current-user'),  
+    path('api/users/<str:username>/', ProfileView.as_view(), name='profile'),  
+    path('api/posts/', include('posts.urls')),
+    path('api/admin/users/', AdminUserListView.as_view(), name='admin-users'),
 ]

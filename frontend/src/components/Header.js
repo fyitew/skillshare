@@ -9,8 +9,12 @@ export default function Header() {
       <div className="container wrap">
         <Link to="/"><h1>SkillShare</h1></Link>
         <nav>
+            {user?.is_staff && (
+              <Link to="/system/panel" style={{ marginLeft: 12 }}>Админ-панель</Link>
+            )}
           {user ? (
             <>
+
               <Link to="/create-post">Создать</Link>
               <Link to={`/users/${user.username}`}>Профиль</Link>
               <button onClick={logout} style={{marginLeft:12}}>Выйти</button>
